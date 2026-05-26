@@ -1,5 +1,6 @@
 "use client";
 import { useState, useCallback } from "react";
+import Link from "next/link";
 import Countdown from "@/components/Countdown";
 import CategoryPills from "@/components/CategoryPills";
 import DealCard from "@/components/DealCard";
@@ -187,6 +188,10 @@ export default function Home() {
         <p>
           Some links on this site are affiliate links. We earn a small commission if you buy, at no extra cost to you.
           Prices change fast, so always double-check before purchasing. For tax advice, talk to your accountant.
+        </p>
+        <p className="mt-2 flex gap-4 justify-center">
+          <Link href="/about" className="hover:text-slate-400 transition-colors">About</Link>
+          <Link href="/privacy" className="hover:text-slate-400 transition-colors">Privacy</Link>
         </p>
         <p className="mt-1">© 2026 EOFY Deals AU</p>
       </footer>
