@@ -6,11 +6,11 @@ import DealCard from "@/components/DealCard";
 import type { Deal } from "@/lib/claude";
 
 const EXAMPLE_QUERIES = [
-  "laptop for business under $1500",
-  "4K monitor deal",
-  "iPhone deal",
-  "standing desk",
-  "accounting software",
+  "laptop for work under $1500",
+  "4K monitor bargain",
+  "best iPhone deal right now",
+  "standing desk under $400",
+  "accounting software for small biz",
   "noise cancelling headphones",
 ];
 
@@ -79,14 +79,13 @@ export default function Home() {
       <div className="bg-gradient-to-b from-eofy-dark to-eofy-navy px-4 py-12 text-center">
         <div className="max-w-3xl mx-auto">
           <div className="inline-block bg-eofy-gold/10 border border-eofy-gold/30 rounded-full px-4 py-1 text-eofy-gold text-sm font-medium mb-4">
-            🇦🇺 EOFY 2026 | June 30 Deadline
+            🇦🇺 EOFY 2026 ends June 30
           </div>
           <h1 className="text-3xl sm:text-5xl font-bold text-white mb-3 leading-tight">
-            Find the Best <span className="text-eofy-gold">EOFY Deals</span>
-            <br />in Australia
+            Stop overpaying at <span className="text-eofy-gold">EOFY</span>
           </h1>
           <p className="text-slate-400 mb-8 text-lg">
-            AI searches JB Hi-Fi, Harvey Norman, Officeworks, Amazon AU &amp; more, instantly compared.
+            We scan JB Hi-Fi, Harvey Norman, Officeworks, Amazon AU and more so you don&apos;t have to. Just tell us what you need.
           </p>
 
           {/* Search */}
@@ -96,7 +95,7 @@ export default function Home() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && search()}
-              placeholder="e.g. laptop for business under $1500..."
+              placeholder="What are you looking for? e.g. laptop under $1500..."
               className="flex-1 bg-eofy-dark border border-slate-600 rounded-xl px-4 py-3.5 text-white placeholder-slate-500 focus:outline-none focus:border-eofy-gold text-base"
             />
             <button
@@ -137,8 +136,8 @@ export default function Home() {
         {loading && (
           <div className="text-center py-20">
             <div className="text-4xl mb-4 animate-pulse-slow">🔍</div>
-            <p className="text-slate-400 text-lg">Searching across Australian retailers...</p>
-            <p className="text-slate-600 text-sm mt-2">Comparing deals with AI</p>
+            <p className="text-slate-400 text-lg">Hunting down the best deals...</p>
+            <p className="text-slate-600 text-sm mt-2">This usually takes a few seconds</p>
           </div>
         )}
 
@@ -151,7 +150,7 @@ export default function Home() {
         {!loading && searched && deals.length === 0 && !error && (
           <div className="text-center py-20">
             <div className="text-4xl mb-4">🤷</div>
-            <p className="text-slate-400">No deals found. Try a broader search.</p>
+            <p className="text-slate-400">Nothing came up. Try something a bit broader.</p>
           </div>
         )}
 
@@ -165,7 +164,7 @@ export default function Home() {
                 </p>
               </div>
             )}
-            <p className="text-slate-500 text-sm mb-4">{deals.length} deals found · sorted by value</p>
+            <p className="text-slate-500 text-sm mb-4">Found {deals.length} deals, best value first</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {deals.map((deal, i) => (
                 <DealCard key={i} deal={deal} />
@@ -177,8 +176,8 @@ export default function Home() {
         {!searched && (
           <div className="text-center py-16 text-slate-600">
             <div className="text-5xl mb-4">💰</div>
-            <p className="text-lg">Search above to find EOFY deals</p>
-            <p className="text-sm mt-2">Tax-deductible items highlighted for businesses</p>
+            <p className="text-lg">Type what you need and we&apos;ll find the best deal</p>
+            <p className="text-sm mt-2">Tax-deductible items get flagged automatically</p>
           </div>
         )}
       </div>
@@ -186,10 +185,10 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t border-slate-800 px-4 py-6 text-center text-xs text-slate-600">
         <p>
-          EOFY Deals AU contains affiliate links. We may earn a commission on purchases.
-          Prices sourced from retailer sites. Verify before purchase. Tax advice: consult your accountant.
+          Some links on this site are affiliate links. We earn a small commission if you buy, at no extra cost to you.
+          Prices change fast, so always double-check before purchasing. For tax advice, talk to your accountant.
         </p>
-        <p className="mt-1">© 2026 EOFY Deals AU · Built with AI</p>
+        <p className="mt-1">© 2026 EOFY Deals AU</p>
       </footer>
     </div>
   );
