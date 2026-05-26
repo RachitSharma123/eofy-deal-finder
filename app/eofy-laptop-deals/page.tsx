@@ -2,9 +2,36 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "EOFY Laptop Deals Australia 2026 | Best End of Year Sales",
+  title: "Best EOFY Laptop Deals 2026 Australia | Save Up to 40%",
   description:
-    "Find the best EOFY laptop deals in Australia 2026. Compare prices from JB Hi-Fi, Harvey Norman, Officeworks and Amazon AU. Tax-deductible for business buyers.",
+    "Compare the best EOFY laptop deals from JB Hi-Fi, Harvey Norman & more. MacBooks, Dell, Lenovo. Tax deductible for business. Prices compared daily.",
+  openGraph: {
+    title: "Best EOFY Laptop Deals 2026 Australia",
+    description: "Find huge savings on laptops this EOFY. JB Hi-Fi, Harvey Norman, Officeworks compared.",
+    url: "https://www.eofy.bargains/eofy-laptop-deals",
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "EOFY Laptop Deals Australia 2026" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Best EOFY Laptop Deals 2026 Australia",
+    description: "Find huge savings on laptops this EOFY. All major retailers compared.",
+    images: ["/opengraph-image.png"],
+  },
+  alternates: { canonical: "https://www.eofy.bargains/eofy-laptop-deals" },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Best EOFY Laptop Deals Australia 2026",
+  description: "Curated list of the best EOFY laptop deals from major Australian retailers",
+  url: "https://www.eofy.bargains/eofy-laptop-deals",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Business ultrabooks under $1,500", url: "https://www.eofy.bargains/?q=business+ultrabook" },
+    { "@type": "ListItem", position: 2, name: "Student laptops under $800", url: "https://www.eofy.bargains/?q=student+laptop" },
+    { "@type": "ListItem", position: 3, name: "Gaming laptops on sale", url: "https://www.eofy.bargains/?q=gaming+laptop" },
+    { "@type": "ListItem", position: 4, name: "MacBook EOFY deals", url: "https://www.eofy.bargains/?q=macbook" },
+  ],
 };
 
 const PICKS = [
@@ -17,6 +44,7 @@ const PICKS = [
 export default function LaptopDealsPage() {
   return (
     <div className="min-h-screen bg-eofy-navy text-white px-4 py-12 max-w-4xl mx-auto">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Link href="/" className="text-eofy-gold text-sm mb-8 inline-block hover:underline">
         &larr; Search all deals
       </Link>
@@ -41,10 +69,7 @@ export default function LaptopDealsPage() {
 
       <div className="bg-eofy-dark border border-eofy-gold/30 rounded-xl p-6 text-center">
         <p className="text-slate-300 mb-4">Search live laptop deals from all major Australian retailers</p>
-        <Link
-          href="/?q=laptop"
-          className="bg-eofy-gold hover:bg-yellow-400 text-black font-bold px-8 py-3 rounded-xl inline-block transition-colors"
-        >
+        <Link href="/?q=laptop" className="bg-eofy-gold hover:bg-yellow-400 text-black font-bold px-8 py-3 rounded-xl inline-block transition-colors">
           Find Laptop Deals Now
         </Link>
       </div>
