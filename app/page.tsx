@@ -125,7 +125,34 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Categories */}
+      {/* Category landing pages */}
+      {!searched && (
+        <div className="bg-eofy-navy border-b border-slate-800 px-4 py-8">
+          <div className="max-w-5xl mx-auto">
+            <p className="text-slate-500 text-xs uppercase tracking-widest mb-4">Browse by category</p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              {[
+                { href: "/eofy-laptop-deals",           label: "💻 Laptops" },
+                { href: "/eofy-phone-deals",             label: "📱 Phones" },
+                { href: "/eofy-monitor-deals",           label: "🖥️ Monitors" },
+                { href: "/eofy-tv-deals",                label: "📺 TVs" },
+                { href: "/eofy-office-furniture-deals",  label: "🪑 Office" },
+                { href: "/eofy-software-deals",          label: "💾 Software" },
+              ].map((c) => (
+                <Link
+                  key={c.href}
+                  href={c.href}
+                  className="bg-eofy-dark border border-slate-700 hover:border-eofy-gold/50 hover:bg-slate-800 text-white text-sm font-medium rounded-xl px-4 py-3 text-center transition-colors"
+                >
+                  {c.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Filter pills */}
       <div className="bg-eofy-navy border-b border-slate-800 px-4 py-4">
         <div className="max-w-5xl mx-auto">
           <CategoryPills selected={category} onChange={handleCategoryChange} />
