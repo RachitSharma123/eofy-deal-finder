@@ -1,4 +1,3 @@
-import Anthropic from "@anthropic-ai/sdk";
 import type { BraveResult } from "./brave";
 
 export interface Deal {
@@ -32,7 +31,25 @@ function getRetailer(url: string): string {
   return new URL(url).hostname.replace("www.", "");
 }
 
-const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+async function callDeepSeek(prompt: string): Promise<string> {
+  const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`,
+      "Content-Type": "application/json",
+      "HTTP-Referer": "https://www.eofy.bargains",
+    },
+    body: JSON.stringify({
+      model: "deepseek/deepseek-chat",
+      max_tokens: 2000,
+      messages: [{ role: "user", content: prompt }],
+    }),
+  });
+
+  if (!res.ok) throw new Error(`OpenRouter error: ${res.status}`);
+  const data = await res.json();
+  return data.choices[0].message.content as string;
+}
 
 export async function rankDeals(
   results: BraveResult[],
@@ -73,13 +90,7 @@ Return ONLY valid JSON in this exact shape (no markdown fences):
 
 Only include real product pages with identifiable prices. If price not visible in snippet, set price to null but still include if it looks like a good deal page.`;
 
-  const message = await client.messages.create({
-    model: "claude-haiku-4-5-20251001",
-    max_tokens: 2000,
-    messages: [{ role: "user", content: prompt }],
-  });
-
-  const text = (message.content[0] as { type: string; text: string }).text;
+  const text = await callDeepSeek(prompt);
 
   let parsed: { deals: Deal[]; summary: string };
   try {
