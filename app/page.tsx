@@ -189,9 +189,19 @@ export default function Home() {
           Some links on this site are affiliate links. We earn a small commission if you buy, at no extra cost to you.
           Prices change fast, so always double-check before purchasing. For tax advice, talk to your accountant.
         </p>
-        <p className="mt-2 flex gap-4 justify-center">
+        <p className="mt-2 flex flex-wrap gap-4 justify-center">
           <Link href="/about" className="hover:text-slate-400 transition-colors">About</Link>
+          <Link href="/contact" className="hover:text-slate-400 transition-colors">Contact</Link>
           <Link href="/privacy" className="hover:text-slate-400 transition-colors">Privacy</Link>
+          <Link href="/terms" className="hover:text-slate-400 transition-colors">Terms</Link>
+        </p>
+        <p className="mt-2 flex flex-wrap gap-4 justify-center text-slate-700">
+          <Link href="/eofy-laptop-deals" className="hover:text-slate-500 transition-colors">Laptop Deals</Link>
+          <Link href="/eofy-phone-deals" className="hover:text-slate-500 transition-colors">Phone Deals</Link>
+          <Link href="/eofy-monitor-deals" className="hover:text-slate-500 transition-colors">Monitor Deals</Link>
+          <Link href="/eofy-tv-deals" className="hover:text-slate-500 transition-colors">TV Deals</Link>
+          <Link href="/eofy-office-furniture-deals" className="hover:text-slate-500 transition-colors">Office Furniture</Link>
+          <Link href="/eofy-software-deals" className="hover:text-slate-500 transition-colors">Software Deals</Link>
         </p>
         <p className="mt-1">© 2026 EOFY Deals AU</p>
       </footer>
