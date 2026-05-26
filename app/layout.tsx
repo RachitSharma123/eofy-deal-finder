@@ -11,6 +11,9 @@ export const metadata: Metadata = {
     description: "AI-powered deal finder for Australian EOFY sales",
     type: "website",
   },
+  other: {
+    "commission-factory-verification": "2121b24e6efb437f85d6b7e48c36e571",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
