@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "EOFY Deals Australia 2026 — AI Deal Finder",
+  title: "EOFY Deals Australia 2026 | AI Deal Finder",
   description:
     "Find the best EOFY deals in Australia 2026. Compare prices from JB Hi-Fi, Harvey Norman, Officeworks, Amazon AU. Tax-deductible deals for businesses.",
   keywords: "EOFY deals 2026 Australia, end of financial year deals, JB Hi-Fi EOFY, Harvey Norman EOFY, tax deductible tech Australia",

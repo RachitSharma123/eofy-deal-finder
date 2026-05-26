@@ -79,14 +79,14 @@ export default function Home() {
       <div className="bg-gradient-to-b from-eofy-dark to-eofy-navy px-4 py-12 text-center">
         <div className="max-w-3xl mx-auto">
           <div className="inline-block bg-eofy-gold/10 border border-eofy-gold/30 rounded-full px-4 py-1 text-eofy-gold text-sm font-medium mb-4">
-            🇦🇺 EOFY 2026 — June 30 Deadline
+            🇦🇺 EOFY 2026 | June 30 Deadline
           </div>
           <h1 className="text-3xl sm:text-5xl font-bold text-white mb-3 leading-tight">
             Find the Best <span className="text-eofy-gold">EOFY Deals</span>
             <br />in Australia
           </h1>
           <p className="text-slate-400 mb-8 text-lg">
-            AI searches JB Hi-Fi, Harvey Norman, Officeworks, Amazon AU &amp; more — instantly compared.
+            AI searches JB Hi-Fi, Harvey Norman, Officeworks, Amazon AU &amp; more, instantly compared.
           </p>
 
           {/* Search */}
@@ -187,7 +187,7 @@ export default function Home() {
       <footer className="border-t border-slate-800 px-4 py-6 text-center text-xs text-slate-600">
         <p>
           EOFY Deals AU contains affiliate links. We may earn a commission on purchases.
-          Prices sourced from retailer sites — verify before purchase. Tax advice: consult your accountant.
+          Prices sourced from retailer sites. Verify before purchase. Tax advice: consult your accountant.
         </p>
         <p className="mt-1">© 2026 EOFY Deals AU · Built with AI</p>
       </footer>
